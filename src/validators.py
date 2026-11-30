@@ -74,9 +74,11 @@ def validate_date(message: Optional[str]) -> DateValidationResult:
     if not message:
         return DateValidationResult(is_valid=False, error_message=msg["wrong_date"])
 
-    parsed_date = dateparser.parse(message,
-                                   languages=["es", "en"],
-                                   settings={"STRICT_PARSING": True})
+    parsed_date = dateparser.parse(
+        message,
+        languages=["es", "en"],
+        settings={"DATE_ORDER": "DMY", "STRICT_PARSING": True},
+    )
     if parsed_date is None:
         return DateValidationResult(is_valid=False, error_message=msg["wrong_date"])
     return DateValidationResult(is_valid=True, date=parsed_date)
